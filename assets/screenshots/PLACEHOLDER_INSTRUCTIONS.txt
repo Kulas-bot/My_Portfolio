@@ -1,0 +1,3 @@
+Place your full-color JoSync app screenshots (PNG, JPG, WebP) in this folder.
+Then set `imageUrl` in `script.js` (under PORTFOLIO_CONFIG.screenshots).
+Original screenshot colors are preserved automatically.

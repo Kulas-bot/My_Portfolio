@@ -1,0 +1,3 @@
+Place your Cisco Packet Tracer topology diagrams and Wireshark captures (PNG, JPG, WebP) in this folder.
+Then set `imageUrl` in `script.js` (under PORTFOLIO_CONFIG.labs).
+Original diagram colors are preserved automatically.

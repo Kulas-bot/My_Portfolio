@@ -1,0 +1,118 @@
+/* Terminal Monolith — Portfolio Custom Styles
+ * Complements Tailwind utility classes matching DESIGN.md & Stitch reference.
+ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  background-color: #131313;
+  color: #e5e2e1;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Crisp 0px architectural focus rings per DESIGN.md */
+:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+/* Subtle monochrome scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0e0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #353534;
+  border: 1px solid #444748;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8e9192;
+}
+
+/* Preserve 100% original colors for certificates, app screenshots, and lab visuals.
+ * Never apply monochrome, grayscale, opacity, or blend filters to real media assets.
+ */
+.media-original-color,
+.media-original-color img,
+.media-original-color picture,
+.media-original-color object,
+.media-original-color iframe {
+  filter: none !important;
+  -webkit-filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+
+/* Active navigation link state */
+.nav-link-active {
+  color: #ffffff !important;
+  font-weight: 700;
+  border-bottom: 1px solid #ffffff;
+  padding-bottom: 2px;
+}
+
+.mobile-nav-link-active {
+  color: #ffffff !important;
+  background-color: #201f1f;
+  border-left: 2px solid #ffffff;
+}
+
+/* Modal & Toast visibility states */
+.modal-overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms ease, visibility 150ms ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.terminal-toast {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.terminal-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+
+  .modal-overlay,
+  .terminal-toast {
+    transition: none;
+  }
+}

@@ -1,0 +1,3 @@
+Place your full-color certificate image files (PNG, JPG, WebP) or PDF files in this folder.
+Then set each certificate's `fileUrl` in `script.js` (under PORTFOLIO_CONFIG.certificates).
+Original certificate colors are preserved automatically.
