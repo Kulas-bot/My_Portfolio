@@ -4,7 +4,7 @@ Personal portfolio showcasing my technical training, application development wor
 
 ## Main Sections
 
-- **JoSync** — Offline-first mobile application built with React Native, TypeScript, Expo, and SQLite for daily sari-sari store inventory, sales, customer credit, and shopping list management.
-- **Certifications & Training** — Verified certifications and course credentials from Google / Coursera, Cisco Networking Academy, Microsoft, and freeCodeCamp.
+- **JoSync** — Offline-first mobile application built with React Native, TypeScript, Expo, and SQLite for sari-sari store product availability tracking, weekly shopping preparation, and customer debt management.
+- **Certifications & Badges** — Verified certifications and digital badges from Google / Coursera, Cisco Networking Academy, Microsoft, and freeCodeCamp.
 - **Networking Projects & Labs** — Dedicated space for networking topologies, troubleshooting exercises, and lab documentation.
-- **Resume & Contact** — Viewable and downloadable PDF resume alongside direct contact links for email, GitHub, and LinkedIn.
+- **Contact** — Direct contact information and links for email, location, GitHub, and LinkedIn.

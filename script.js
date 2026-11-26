@@ -14,7 +14,7 @@
  */
 const PORTFOLIO_CONFIG = {
   resume: {
-    filePath: "assets/resume/Carl_Jerome_Abalos_Resume.pdf",
+    filePath: "assets/resume/Updated_Resume.pdf",
     isPlaceholder: false,
   },
   certificates: {
@@ -93,16 +93,38 @@ const PORTFOLIO_CONFIG = {
     demoUrl: "", // Set a real URL to display the "Watch Demo" button
     screenshots: [
       {
-        imageUrl: "assets/screenshots/josync-dashboard.jpg",
-        caption: "Dashboard",
+        imageUrl: "assets/screenshots/josync-home-dashboard.jpg",
+        caption: "Home Dashboard",
       },
       {
-        imageUrl: "assets/screenshots/josync-inventory.jpg",
+        imageUrl: "assets/screenshots/josync-inventory-categories.jpg",
         caption: "Inventory",
       },
       {
-        imageUrl: "assets/screenshots/josync-sales.jpg",
-        caption: "Sales",
+        imageUrl: "assets/screenshots/josync-shopping-list.jpg",
+        caption: "Shopping List",
+      },
+      {
+        imageUrl: "assets/screenshots/josync-store-checklist.jpg",
+        caption: "Store Checklist",
+      },
+      {
+        imageUrl: "assets/screenshots/josync-ledger.jpg",
+        caption: "Ledger",
+      },
+      {
+        imageUrl: "assets/screenshots/josync-borrower-details.jpg",
+        caption: "Borrower Details",
+      },
+      {
+        imageUrl: "assets/screenshots/josync-transaction-history.jpg",
+        caption: "Transaction History",
+      },
+      {
+        imageUrl: "assets/screenshots/josync-data-protection-recovery.jpg",
+        caption: "Data Protection & Recovery",
+        description:
+          "Protects store records through offline backup and restoration, database integrity checks, and relational data safeguards.",
       },
     ],
   },
@@ -448,13 +470,14 @@ function initCertificateModal() {
     btn.addEventListener("click", () => {
       const imageUrl = btn.getAttribute("data-preview-image");
       const title = btn.getAttribute("data-preview-title") || "Screenshot Preview";
+      const description = btn.getAttribute("data-preview-description") || "";
       if (!imageUrl) return;
 
       showModalWithContent(
         {
           code: "Screenshot Preview",
           title,
-          metaHtml: "",
+          metaHtml: description ? `<span>${description}</span>` : "",
           fileUrl: imageUrl,
         },
         btn
