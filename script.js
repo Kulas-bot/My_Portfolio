@@ -14,7 +14,7 @@
  */
 const PORTFOLIO_CONFIG = {
   resume: {
-    filePath: "assets/resume/Updated_Resume.pdf",
+    filePath: "assets/resume/MyResume.pdf",
     isPlaceholder: false,
   },
   certificates: {
