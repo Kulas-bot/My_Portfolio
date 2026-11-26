@@ -371,23 +371,24 @@ function hydrateConfiguredMedia() {
 }
 
 /* --------------------------------------------------------------------------
- * 5. Certificate & Screenshot Preview Modal (Full-Color Viewer)
+ * 5. Integrated Resume PDF & Screenshot Preview Modal
  * -------------------------------------------------------------------------- */
 function initCertificateModal() {
   const modal = document.getElementById("certificate-modal");
+  const dialogBox = document.getElementById("modal-dialog-box");
   const closeBtn = document.getElementById("modal-close-btn");
-  const dismissBtn = document.getElementById("modal-dismiss-btn");
-  const codeEl = document.getElementById("modal-cert-code");
   const titleEl = document.getElementById("modal-cert-title");
   const metaEl = document.getElementById("modal-cert-meta");
   const viewportEl = document.getElementById("modal-cert-viewport");
-  const hintEl = document.getElementById("modal-asset-hint");
   const openFileLink = document.getElementById("modal-open-file");
+  const openFileLabel = document.getElementById("modal-open-label");
 
   if (!modal) return;
   let lastTrigger = null;
+  let savedScrollY = 0;
 
   const lockPageScroll = () => {
+    savedScrollY = window.scrollY;
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
   };
@@ -395,62 +396,111 @@ function initCertificateModal() {
   const unlockPageScroll = () => {
     document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
+    window.scrollTo({ top: savedScrollY, behavior: "instant" });
   };
 
-  const showModalWithContent = ({ code, title, metaHtml, fileUrl }, triggerEl) => {
+  const showModalWithContent = (
+    { title, metaHtml, fileUrl, downloadName },
+    triggerEl
+  ) => {
     if (!fileUrl) return;
 
     lastTrigger = triggerEl || null;
-    codeEl.textContent = code || "Preview";
     titleEl.textContent = title || "Preview";
-    metaEl.innerHTML = metaHtml || "";
+
+    if (metaHtml) {
+      metaEl.innerHTML = metaHtml;
+      metaEl.classList.remove("hidden");
+    } else {
+      metaEl.innerHTML = "";
+      metaEl.classList.add("hidden");
+    }
 
     const isPdf = fileUrl.toLowerCase().endsWith(".pdf");
-    viewportEl.classList.remove("border-dashed", "p-space-lg");
-    viewportEl.classList.add("p-space-sm", "bg-black");
+
+    if (dialogBox) {
+      dialogBox.classList.toggle("max-w-5xl", isPdf);
+      dialogBox.classList.toggle("max-w-3xl", !isPdf);
+    }
 
     if (isPdf) {
-      viewportEl.innerHTML = `
-        <iframe src="${fileUrl}" title="${title}" class="media-original-color w-full h-[420px] border-0 bg-white"></iframe>
-      `;
+      const pdfViewerUrl = `${fileUrl}#view=FitH&toolbar=1&navpanes=0`;
+      const canEmbedPdf =
+        typeof navigator.pdfViewerEnabled === "boolean"
+          ? navigator.pdfViewerEnabled
+          : !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      viewportEl.className =
+        "media-original-color w-full bg-[#1a1a1a] flex flex-col items-center justify-center overflow-hidden";
+
+      if (canEmbedPdf) {
+        viewportEl.innerHTML = `
+          <iframe
+            src="${pdfViewerUrl}"
+            title="${title}"
+            class="media-original-color w-full h-[78vh] sm:h-[82vh] border-0 bg-[#1a1a1a]"
+          ></iframe>
+        `;
+      } else {
+        viewportEl.innerHTML = `
+          <div class="p-space-xl flex flex-col items-center justify-center text-center gap-space-md max-w-md mx-auto">
+            <p class="font-body-md text-body-md text-on-surface">
+              Your mobile browser does not support inline PDF embedding. Use the buttons below to download or view the resume PDF.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-space-sm">
+              <a
+                href="${fileUrl}"
+                download="${downloadName || "Carl_Jerome_Abalos_Resume.pdf"}"
+                class="px-space-lg py-space-sm bg-primary text-surface font-label-md text-label-md uppercase tracking-wider font-semibold border border-primary hover:bg-surface hover:text-primary transition-colors inline-flex items-center gap-space-xs"
+              >
+                <span class="material-symbols-outlined text-[18px]">download</span>
+                <span>Download Resume</span>
+              </a>
+              <a
+                href="${fileUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-space-lg py-space-sm bg-surface text-primary font-label-md text-label-md uppercase tracking-wider font-semibold border border-outline-variant/60 hover:border-primary transition-colors inline-flex items-center gap-space-xs"
+              >
+                <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                <span>Open PDF in New Tab</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      if (openFileLink) {
+        openFileLink.classList.add("hidden");
+        openFileLink.classList.remove("inline-flex");
+      }
     } else {
+      viewportEl.className =
+        "media-original-color w-full p-space-sm sm:p-space-md bg-black flex flex-col items-center justify-center overflow-auto";
       viewportEl.innerHTML = `
         <img
           src="${fileUrl}"
           alt="${title}"
-          class="media-original-color max-h-[75vh] w-auto max-w-full object-contain"
+          class="media-original-color max-h-[78vh] w-auto max-w-full object-contain"
         />
       `;
-    }
 
-    hintEl.textContent = "";
-    openFileLink.href = fileUrl;
-    openFileLink.classList.remove("hidden");
-    openFileLink.classList.add("inline-flex");
+      if (openFileLabel) openFileLabel.textContent = "Open Image";
+      if (openFileLink) {
+        openFileLink.href = fileUrl;
+        openFileLink.classList.remove("hidden");
+        openFileLink.classList.add("inline-flex");
+      }
+    }
 
     modal.classList.add("is-open");
     lockPageScroll();
-    if (closeBtn) closeBtn.focus();
-  };
-
-  const openModal = (certId, triggerEl) => {
-    const cert = PORTFOLIO_CONFIG.certificates[certId];
-    const fileUrl = cert && (cert.fileUrl || cert.thumbnailUrl);
-    if (!cert || !fileUrl) return;
-
-    showModalWithContent(
-      {
-        code: "Certificate Preview",
-        title: cert.title,
-        metaHtml: `<span>${cert.issuer}</span><span>${cert.completion}</span>`,
-        fileUrl,
-      },
-      triggerEl
-    );
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   };
 
   const closeModal = () => {
     modal.classList.remove("is-open");
+    viewportEl.innerHTML = "";
     unlockPageScroll();
     if (lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus({ preventScroll: true });
@@ -458,10 +508,42 @@ function initCertificateModal() {
     }
   };
 
+  // Hero "View Resume" button -> opens integrated PDF viewer modal
+  const viewResumeBtn = document.getElementById("view-resume-btn");
+  if (viewResumeBtn) {
+    viewResumeBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      const resumePath =
+        (PORTFOLIO_CONFIG.resume && PORTFOLIO_CONFIG.resume.filePath) ||
+        viewResumeBtn.getAttribute("data-resume-src") ||
+        "assets/resume/MyResume.pdf";
+      showModalWithContent(
+        {
+          title: "Carl Jerome Abalos — Resume",
+          metaHtml: "",
+          fileUrl: resumePath,
+          downloadName: "Carl_Jerome_Abalos_Resume.pdf",
+        },
+        viewResumeBtn
+      );
+    });
+  }
+
   document.querySelectorAll("[data-open-cert]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.disabled) return;
-      openModal(btn.getAttribute("data-open-cert"), btn);
+      const certId = btn.getAttribute("data-open-cert");
+      const cert = PORTFOLIO_CONFIG.certificates[certId];
+      const fileUrl = cert && (cert.fileUrl || cert.thumbnailUrl);
+      if (!cert || !fileUrl) return;
+      showModalWithContent(
+        {
+          title: cert.title,
+          metaHtml: `${cert.issuer} · ${cert.completion}`,
+          fileUrl,
+        },
+        btn
+      );
     });
   });
 
@@ -475,9 +557,8 @@ function initCertificateModal() {
 
       showModalWithContent(
         {
-          code: "Screenshot Preview",
           title,
-          metaHtml: description ? `<span>${description}</span>` : "",
+          metaHtml: description,
           fileUrl: imageUrl,
         },
         btn
@@ -486,7 +567,6 @@ function initCertificateModal() {
   });
 
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
-  if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
 
   modal.addEventListener("click", (event) => {
     if (event.target === modal) closeModal();

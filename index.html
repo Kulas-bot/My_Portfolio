@@ -127,7 +127,7 @@
       },
     };
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261126-2" />
 </head>
 
 <body
@@ -236,11 +236,11 @@
                 <span>View My Projects</span>
                 <span class="material-symbols-outlined text-[18px] leading-none">south_east</span>
               </a>
-              <a href="assets/resume/MyResume.pdf" target="_blank" rel="noopener noreferrer"
-                class="w-full h-11 inline-flex items-center justify-center gap-space-xs px-space-lg py-space-sm bg-surface text-primary font-label-md text-label-md uppercase tracking-wider font-semibold border border-outline-variant/60 hover:border-primary transition-colors duration-150 text-center whitespace-nowrap">
-                <span class="material-symbols-outlined text-[18px] leading-none">open_in_new</span>
+              <button id="view-resume-btn" type="button" data-resume-src="assets/resume/MyResume.pdf"
+                class="w-full h-11 inline-flex items-center justify-center gap-space-xs px-space-lg py-space-sm bg-surface text-primary font-label-md text-label-md uppercase tracking-wider font-semibold border border-outline-variant/60 hover:border-primary transition-colors duration-150 text-center whitespace-nowrap cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] leading-none">description</span>
                 <span>View Resume</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -861,60 +861,41 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- LEVEL 3 CERTIFICATE & MEDIA PREVIEW MODAL                 -->
+  <!-- INTEGRATED RESUME PDF & MEDIA PREVIEW MODAL               -->
   <!-- ========================================================= -->
   <div id="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cert-title"
-    class="modal-overlay fixed inset-0 z-[70] bg-black/85 flex items-center justify-center p-space-md">
-    <div class="w-full max-w-3xl max-h-[90vh] bg-[#0a0a0a] border border-primary flex flex-col overflow-hidden">
-      <!-- Modal Top Terminal Bar -->
+    class="modal-overlay fixed inset-0 z-[70] bg-black/85 flex items-center justify-center p-2 sm:p-space-md">
+    <div id="modal-dialog-box"
+      class="w-full max-w-5xl max-h-[94vh] bg-[#0a0a0a] border border-outline-variant/60 flex flex-col overflow-hidden">
+      <!-- Modal Top Toolbar -->
       <div
-        class="px-space-md py-space-sm bg-surface-container-lowest border-b border-outline-variant/40 flex items-center justify-between gap-space-md">
-        <div class="flex items-center gap-space-xs min-w-0">
-          <span class="inline-block w-2 h-2 bg-primary shrink-0"></span>
-          <span id="modal-cert-code"
-            class="font-label-sm text-label-sm uppercase tracking-widest text-secondary truncate">
-            [PREVIEW // CERT_REC]
-          </span>
-        </div>
-        <button id="modal-close-btn" type="button" aria-label="Close certificate preview"
-          class="px-space-sm py-1 bg-surface-container border border-outline-variant/60 hover:border-primary text-primary font-label-sm text-label-sm uppercase flex items-center gap-1 shrink-0 transition-colors">
-          <span>CLOSE [ESC]</span>
-          <span class="material-symbols-outlined text-[16px]">close</span>
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="p-space-md sm:p-space-lg overflow-y-auto flex flex-col gap-space-md">
-        <div>
+        class="px-space-md py-space-sm bg-surface-container-lowest border-b border-outline-variant/40 flex flex-wrap items-center justify-between gap-space-sm">
+        <div class="flex flex-col min-w-0">
           <h3 id="modal-cert-title"
-            class="font-headline-md text-headline-sm sm:text-headline-md text-primary uppercase">
-            Certificate Preview
+            class="font-headline-sm text-body-md sm:text-headline-sm text-primary font-medium truncate">
+            Resume Preview
           </h3>
           <div id="modal-cert-meta"
-            class="font-code-block text-[12px] text-on-surface-variant mt-space-xs flex flex-col gap-0.5"></div>
+            class="hidden font-body-sm text-body-sm text-on-surface-variant truncate"></div>
         </div>
 
-        <!-- Original-Color Preview Viewport -->
-        <div id="modal-cert-viewport"
-          class="media-original-color w-full min-h-[260px] sm:min-h-[340px] bg-surface-container-low border border-dashed border-outline-variant/60 flex flex-col items-center justify-center p-space-lg text-center">
+        <!-- Toolbar Actions: Close (X) -->
+        <div class="flex items-center gap-space-xs sm:gap-space-sm shrink-0">
+          <a id="modal-open-file" href="assets/resume/MyResume.pdf" target="_blank" rel="noopener noreferrer"
+            class="hidden px-space-sm sm:px-space-md py-1.5 bg-surface text-primary font-label-sm sm:font-label-md text-label-sm sm:text-label-md uppercase tracking-wider border border-outline-variant/60 hover:border-primary transition-colors items-center gap-1 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px] leading-none">open_in_new</span>
+            <span id="modal-open-label">Open Image</span>
+          </a>
+          <button id="modal-close-btn" type="button" aria-label="Close viewer" title="Close (Esc)"
+            class="px-space-sm py-1.5 bg-surface-container border border-outline-variant/60 hover:border-primary text-primary font-label-sm sm:font-label-md text-label-sm sm:text-label-md uppercase tracking-wider flex items-center justify-center gap-1 shrink-0 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] leading-none">close</span>
+          </button>
         </div>
+      </div>
 
-        <!-- Modal Footer Actions -->
-        <div
-          class="pt-space-sm border-t border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
-          <span id="modal-asset-hint" class="font-code-block text-[12px] text-outline break-all"></span>
-          <div class="flex items-center gap-space-sm shrink-0">
-            <a id="modal-open-file" href="#" target="_blank" rel="noopener noreferrer"
-              class="hidden px-space-md py-space-xs bg-primary text-surface font-label-md text-label-md uppercase tracking-wider font-semibold border border-primary hover:bg-surface hover:text-primary transition-colors items-center gap-1">
-              <span>Open Original File</span>
-              <span class="material-symbols-outlined text-[16px]">open_in_new</span>
-            </a>
-            <button id="modal-dismiss-btn" type="button"
-              class="px-space-md py-space-xs bg-surface-container border border-outline-variant/60 hover:border-primary text-primary font-label-md text-label-md uppercase tracking-wider transition-colors">
-              Done
-            </button>
-          </div>
-        </div>
+      <!-- Modal Viewer Body -->
+      <div id="modal-cert-viewport"
+        class="media-original-color w-full flex-1 min-h-[300px] bg-[#141414] flex flex-col items-center justify-center overflow-auto">
       </div>
     </div>
   </div>
@@ -935,7 +916,7 @@
     </button>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261126-3"></script>
 </body>
 
 </html>
