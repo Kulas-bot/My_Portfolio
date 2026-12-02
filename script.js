@@ -14,7 +14,7 @@
  */
 const PORTFOLIO_CONFIG = {
   resume: {
-    filePath: "assets/resume/MyResume.pdf",
+    filePath: "assets/resume/Carl_Abalos-Resume.pdf",
     isPlaceholder: false,
   },
   certificates: {
@@ -117,7 +117,7 @@ const PORTFOLIO_CONFIG = {
         caption: "Borrower Details",
       },
       {
-        imageUrl: "assets/screenshots/josync-transaction-history.jpg",
+        imageUrl: "assets/screenshots/josync-transaction-history-v2.jpg",
         caption: "Transaction History",
       },
       {
@@ -450,7 +450,7 @@ function initCertificateModal() {
             <div class="flex flex-wrap items-center justify-center gap-space-sm">
               <a
                 href="${fileUrl}"
-                download="${downloadName || "Carl_Jerome_Abalos_Resume.pdf"}"
+                download="${downloadName || "Carl_Abalos-Resume.pdf"}"
                 class="px-space-lg py-space-sm bg-primary text-surface font-label-md text-label-md uppercase tracking-wider font-semibold border border-primary hover:bg-surface hover:text-primary transition-colors inline-flex items-center gap-space-xs"
               >
                 <span class="material-symbols-outlined text-[18px]">download</span>
@@ -507,27 +507,6 @@ function initCertificateModal() {
       lastTrigger = null;
     }
   };
-
-  // Hero "View Resume" button -> opens integrated PDF viewer modal
-  const viewResumeBtn = document.getElementById("view-resume-btn");
-  if (viewResumeBtn) {
-    viewResumeBtn.addEventListener("click", (event) => {
-      event.preventDefault();
-      const resumePath =
-        (PORTFOLIO_CONFIG.resume && PORTFOLIO_CONFIG.resume.filePath) ||
-        viewResumeBtn.getAttribute("data-resume-src") ||
-        "assets/resume/MyResume.pdf";
-      showModalWithContent(
-        {
-          title: "Carl Jerome Abalos — Resume",
-          metaHtml: "",
-          fileUrl: resumePath,
-          downloadName: "Carl_Jerome_Abalos_Resume.pdf",
-        },
-        viewResumeBtn
-      );
-    });
-  }
 
   document.querySelectorAll("[data-open-cert]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -587,14 +566,7 @@ function initResumeDownload() {
   if (!btn) return;
 
   btn.addEventListener("click", () => {
-    if (PORTFOLIO_CONFIG.resume.isPlaceholder) {
-      showToast(
-        "RESUME_DOWNLOAD [PLACEHOLDER]",
-        "Downloading placeholder PDF. Replace assets/resume/Carl_Jerome_Abalos_Resume_Placeholder.pdf with your final resume."
-      );
-    } else {
-      showToast("RESUME_DOWNLOAD", "Starting PDF resume download.");
-    }
+    showToast("RESUME_DOWNLOAD", "Starting PDF resume download.");
   });
 }
 
