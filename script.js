@@ -14,7 +14,7 @@
  */
 const PORTFOLIO_CONFIG = {
   resume: {
-    filePath: "assets/resume/Carl_Abalos-Resume.pdf",
+    filePath: "assets/resume/CarlResume.pdf",
     isPlaceholder: false,
   },
   certificates: {
@@ -400,7 +400,7 @@ function initCertificateModal() {
   };
 
   const showModalWithContent = (
-    { title, metaHtml, fileUrl, downloadName },
+    { title, metaHtml, fileUrl, downloadName, wide },
     triggerEl
   ) => {
     if (!fileUrl) return;
@@ -417,10 +417,11 @@ function initCertificateModal() {
     }
 
     const isPdf = fileUrl.toLowerCase().endsWith(".pdf");
+    const useWideDialog = isPdf || Boolean(wide);
 
     if (dialogBox) {
-      dialogBox.classList.toggle("max-w-5xl", isPdf);
-      dialogBox.classList.toggle("max-w-3xl", !isPdf);
+      dialogBox.classList.toggle("max-w-5xl", useWideDialog);
+      dialogBox.classList.toggle("max-w-3xl", !useWideDialog);
     }
 
     if (isPdf) {
@@ -450,7 +451,7 @@ function initCertificateModal() {
             <div class="flex flex-wrap items-center justify-center gap-space-sm">
               <a
                 href="${fileUrl}"
-                download="${downloadName || "Carl_Abalos-Resume.pdf"}"
+                download="${downloadName || "CarlResume.pdf"}"
                 class="px-space-lg py-space-sm bg-primary text-surface font-label-md text-label-md uppercase tracking-wider font-semibold border border-primary hover:bg-surface hover:text-primary transition-colors inline-flex items-center gap-space-xs"
               >
                 <span class="material-symbols-outlined text-[18px]">download</span>
@@ -526,12 +527,13 @@ function initCertificateModal() {
     });
   });
 
-  // Enlargeable screenshot previews (JoSync gallery)
+  // Enlargeable screenshot previews (JoSync & lab galleries)
   document.querySelectorAll("[data-preview-image]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const imageUrl = btn.getAttribute("data-preview-image");
       const title = btn.getAttribute("data-preview-title") || "Screenshot Preview";
       const description = btn.getAttribute("data-preview-description") || "";
+      const wide = btn.getAttribute("data-preview-wide") === "true";
       if (!imageUrl) return;
 
       showModalWithContent(
@@ -539,6 +541,7 @@ function initCertificateModal() {
           title,
           metaHtml: description,
           fileUrl: imageUrl,
+          wide,
         },
         btn
       );

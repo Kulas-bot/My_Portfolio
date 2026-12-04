@@ -224,9 +224,10 @@
             </h1>
 
             <p class="font-body-lg text-body-md sm:text-body-lg text-on-surface max-w-2xl leading-relaxed">
-              I'm a BSIT student with a primary interest in networking and IT infrastructure, along with experience in
-              programming and mobile application development. This portfolio showcases my certifications, development
-              projects, and hands-on networking practice.
+              I'm a BSIT student with a primary interest in networking, IT infrastructure, and system administration,
+              alongside experience in programming and mobile application development. This portfolio showcases my
+              certifications, development projects, and hands-on technical practice, including network configuration,
+              Windows Server, and Active Directory fundamentals.
             </p>
 
             <!-- High-Contrast Action CTAs -->
@@ -236,7 +237,7 @@
                 <span>View My Projects</span>
                 <span class="material-symbols-outlined text-[18px] leading-none">south_east</span>
               </a>
-              <a id="view-resume-btn" href="assets/resume/Carl_Abalos-Resume.pdf" target="_blank" rel="noopener noreferrer"
+              <a id="view-resume-btn" href="assets/resume/CarlResume.pdf" target="_blank" rel="noopener noreferrer"
                 class="w-full h-11 inline-flex items-center justify-center gap-space-xs px-space-lg py-space-sm bg-surface text-primary font-label-md text-label-md uppercase tracking-wider font-semibold border border-outline-variant/60 hover:border-primary transition-colors duration-150 text-center whitespace-nowrap cursor-pointer">
                 <span class="material-symbols-outlined text-[18px] leading-none">description</span>
                 <span>View Resume</span>
@@ -561,34 +562,185 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- SECTION 3: FEATURED PROJECT — JoSync                      -->
+      <!-- SECTION 3: PROJECTS                                       -->
       <!-- ========================================================= -->
       <section id="josync"
         class="w-full bg-surface-container-lowest border-b border-outline-variant/30 py-space-xl sm:py-space-2xl">
         <div class="max-w-7xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-xl">
-          <!-- Heading, Subtitle, Introduction & Technologies -->
-          <div class="border-b border-outline-variant/20 pb-space-lg flex flex-col gap-space-sm">
-            <div>
-              <h2
-                class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary font-semibold tracking-tight">
-                JoSync
-              </h2>
-              <p class="font-headline-sm text-headline-sm text-on-surface-variant mt-1">
-                Offline-first store management app
+          <!-- ======================================================= -->
+          <!-- TECHNICAL LAB ENTRY: Windows Server & Active Directory  -->
+          <!-- ======================================================= -->
+          <article id="windows-server-ad-lab" class="flex flex-col gap-space-xl">
+            <!-- Heading, Subtitle, Description & Tools -->
+            <div class="border-b border-outline-variant/20 pb-space-lg flex flex-col gap-space-sm">
+              <div class="flex flex-col gap-1">
+                <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">
+                  Hands-On Technical Lab &middot; Partially Completed
+                </span>
+                <h2
+                  class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary font-semibold tracking-tight">
+                  Windows Server and Active Directory Fundamentals
+                </h2>
+              </div>
+
+              <p class="font-body-lg text-body-md sm:text-body-lg text-on-surface max-w-3xl leading-relaxed pt-space-xs">
+                Configured a Windows Server virtual machine using Oracle VirtualBox to explore Windows Server
+                administration and Active Directory. Practiced basic user account management through Active Directory
+                Users and Computers. The lab was not fully completed due to hardware limitations that prevented running
+                the additional Windows 11 client virtual machine.
+              </p>
+
+              <p class="font-code-block text-code-block text-secondary pt-space-xs">
+                <span class="text-primary font-medium">Tools &amp; Technologies:</span> Windows Server &middot; Oracle
+                VirtualBox &middot; Active Directory Domain Services (AD DS) &middot; Active Directory Users and
+                Computers &middot; Windows 11
               </p>
             </div>
 
-            <p class="font-body-lg text-body-md sm:text-body-lg text-on-surface max-w-2xl leading-relaxed pt-space-xs">
-              I built JoSync specifically for my mother's sari-sari store, tailoring its features and business rules to
-              her actual needs and daily operations. The app simplifies product availability tracking, weekly shopping
-              preparation, and customer debt management while working entirely offline.
-            </p>
+            <!-- Lab Evidence Screenshots Gallery (Responsive 2-Column Grid) -->
+            <div id="ad-lab-gallery" class="grid grid-cols-1 md:grid-cols-2 gap-space-lg items-stretch">
+              <!-- 1. Oracle VirtualBox VM Setup -->
+              <figure
+                class="bg-surface border border-outline-variant/40 hover:border-primary/70 transition-colors flex flex-col">
+                <button type="button" data-preview-image="assets/screenshots/ad-lab-virtualbox-vm-setup.jpg"
+                  data-preview-title="Windows Server &amp; AD Lab — Oracle VirtualBox VM Setup"
+                  data-preview-description="Configured the Windows Server 2022 (64-bit) virtual machine with 4 GB RAM alongside a planned Windows 11 client VM in Oracle VirtualBox."
+                  data-preview-wide="true" aria-label="Enlarge Oracle VirtualBox VM Setup screenshot"
+                  class="media-original-color group relative w-full aspect-[4/3] bg-[#0a0a0a] border-b border-outline-variant/30 flex items-center justify-center p-2 overflow-hidden cursor-zoom-in focus:outline-none">
+                  <img src="assets/screenshots/ad-lab-virtualbox-vm-setup.jpg"
+                    alt="Oracle VirtualBox Manager showing Server 2022 VM settings and Windows 11 VM entry"
+                    class="media-original-color w-full h-full object-contain" loading="lazy" />
+                  <span aria-hidden="true"
+                    class="absolute bottom-2 right-2 px-2 py-1 bg-surface/90 border border-outline-variant/60 group-hover:border-primary text-primary font-label-sm text-label-sm uppercase inline-flex items-center gap-1 transition-colors">
+                    <span class="material-symbols-outlined text-[14px] leading-none">zoom_in</span>
+                    <span>View</span>
+                  </span>
+                </button>
+                <figcaption class="p-space-md flex flex-col gap-1">
+                  <span class="font-headline-sm text-body-md text-primary font-medium">
+                    Oracle VirtualBox VM Setup
+                  </span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    Configured the Windows Server 2022 (64-bit) virtual machine with 4 GB RAM alongside a planned
+                    Windows 11 client VM in Oracle VirtualBox.
+                  </span>
+                </figcaption>
+              </figure>
 
-            <p class="font-code-block text-code-block text-secondary pt-space-xs">
-              <span class="text-primary font-medium">Tech Stack:</span> React Native &middot; TypeScript &middot; Expo
-              &middot; SQLite
-            </p>
-          </div>
+              <!-- 2. Server Manager Dashboard -->
+              <figure
+                class="bg-surface border border-outline-variant/40 hover:border-primary/70 transition-colors flex flex-col">
+                <button type="button" data-preview-image="assets/screenshots/ad-lab-server-manager-roles.jpg"
+                  data-preview-title="Windows Server &amp; AD Lab — Server Manager Dashboard"
+                  data-preview-description="Installed Active Directory Domain Services (AD DS), DNS, and File and Storage Services roles on Windows Server."
+                  data-preview-wide="true" aria-label="Enlarge Server Manager Dashboard screenshot"
+                  class="media-original-color group relative w-full aspect-[4/3] bg-[#0a0a0a] border-b border-outline-variant/30 flex items-center justify-center p-2 overflow-hidden cursor-zoom-in focus:outline-none">
+                  <img src="assets/screenshots/ad-lab-server-manager-roles.jpg"
+                    alt="Windows Server Manager Dashboard showing AD DS, DNS, and File and Storage Services roles"
+                    class="media-original-color w-full h-full object-contain" loading="lazy" />
+                  <span aria-hidden="true"
+                    class="absolute bottom-2 right-2 px-2 py-1 bg-surface/90 border border-outline-variant/60 group-hover:border-primary text-primary font-label-sm text-label-sm uppercase inline-flex items-center gap-1 transition-colors">
+                    <span class="material-symbols-outlined text-[14px] leading-none">zoom_in</span>
+                    <span>View</span>
+                  </span>
+                </button>
+                <figcaption class="p-space-md flex flex-col gap-1">
+                  <span class="font-headline-sm text-body-md text-primary font-medium">
+                    Server Manager &mdash; Installed Roles
+                  </span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    Installed Active Directory Domain Services (AD DS), DNS, and File and Storage Services roles on
+                    Windows Server.
+                  </span>
+                </figcaption>
+              </figure>
+
+              <!-- 3. Active Directory Users and Computers -->
+              <figure
+                class="bg-surface border border-outline-variant/40 hover:border-primary/70 transition-colors flex flex-col">
+                <button type="button" data-preview-image="assets/screenshots/ad-lab-aduc-users.jpg"
+                  data-preview-title="Windows Server &amp; AD Lab — Active Directory Users and Computers"
+                  data-preview-description="Navigated the local carljerome.com domain container and created sample user accounts under the Users folder."
+                  data-preview-wide="true" aria-label="Enlarge Active Directory Users and Computers screenshot"
+                  class="media-original-color group relative w-full aspect-[4/3] bg-[#0a0a0a] border-b border-outline-variant/30 flex items-center justify-center p-2 overflow-hidden cursor-zoom-in focus:outline-none">
+                  <img src="assets/screenshots/ad-lab-aduc-users.jpg"
+                    alt="Active Directory Users and Computers console listing users in the carljerome.com domain"
+                    class="media-original-color w-full h-full object-contain" loading="lazy" />
+                  <span aria-hidden="true"
+                    class="absolute bottom-2 right-2 px-2 py-1 bg-surface/90 border border-outline-variant/60 group-hover:border-primary text-primary font-label-sm text-label-sm uppercase inline-flex items-center gap-1 transition-colors">
+                    <span class="material-symbols-outlined text-[14px] leading-none">zoom_in</span>
+                    <span>View</span>
+                  </span>
+                </button>
+                <figcaption class="p-space-md flex flex-col gap-1">
+                  <span class="font-headline-sm text-body-md text-primary font-medium">
+                    Active Directory Users and Computers
+                  </span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    Navigated the local carljerome.com domain container and created sample user accounts under the Users
+                    folder.
+                  </span>
+                </figcaption>
+              </figure>
+
+              <!-- 4. User Account Properties -->
+              <figure
+                class="bg-surface border border-outline-variant/40 hover:border-primary/70 transition-colors flex flex-col">
+                <button type="button" data-preview-image="assets/screenshots/ad-lab-user-properties.jpg"
+                  data-preview-title="Windows Server &amp; AD Lab — User Account Properties"
+                  data-preview-description="Practiced editing user account details and address fields inside Active Directory Users and Computers."
+                  data-preview-wide="true" aria-label="Enlarge User Account Properties screenshot"
+                  class="media-original-color group relative w-full aspect-[4/3] bg-[#0a0a0a] border-b border-outline-variant/30 flex items-center justify-center p-2 overflow-hidden cursor-zoom-in focus:outline-none">
+                  <img src="assets/screenshots/ad-lab-user-properties.jpg"
+                    alt="Active Directory Users and Computers user account properties dialog"
+                    class="media-original-color w-full h-full object-contain" loading="lazy" />
+                  <span aria-hidden="true"
+                    class="absolute bottom-2 right-2 px-2 py-1 bg-surface/90 border border-outline-variant/60 group-hover:border-primary text-primary font-label-sm text-label-sm uppercase inline-flex items-center gap-1 transition-colors">
+                    <span class="material-symbols-outlined text-[14px] leading-none">zoom_in</span>
+                    <span>View</span>
+                  </span>
+                </button>
+                <figcaption class="p-space-md flex flex-col gap-1">
+                  <span class="font-headline-sm text-body-md text-primary font-medium">
+                    User Account Properties Management
+                  </span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    Practiced editing user account details and address fields inside Active Directory Users and
+                    Computers.
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- ======================================================= -->
+          <!-- FEATURED PROJECT — JoSync                               -->
+          <!-- ======================================================= -->
+          <article id="josync-project"
+            class="border-t border-outline-variant/30 pt-space-2xl mt-space-md flex flex-col gap-space-xl">
+            <!-- Heading, Subtitle, Introduction & Technologies -->
+            <div class="border-b border-outline-variant/20 pb-space-lg flex flex-col gap-space-sm">
+              <div>
+                <h2
+                  class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary font-semibold tracking-tight">
+                  JoSync
+                </h2>
+                <p class="font-headline-sm text-headline-sm text-on-surface-variant mt-1">
+                  Offline-first store management app
+                </p>
+              </div>
+
+              <p class="font-body-lg text-body-md sm:text-body-lg text-on-surface max-w-2xl leading-relaxed pt-space-xs">
+                I built JoSync specifically for my mother's sari-sari store, tailoring its features and business rules to
+                her actual needs and daily operations. The app simplifies product availability tracking, weekly shopping
+                preparation, and customer debt management while working entirely offline.
+              </p>
+
+              <p class="font-code-block text-code-block text-secondary pt-space-xs">
+                <span class="text-primary font-medium">Tech Stack:</span> React Native &middot; TypeScript &middot; Expo
+                &middot; SQLite
+              </p>
+            </div>
 
           <!-- App Screenshots Gallery -->
           <div id="josync-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg items-start">
@@ -750,6 +902,7 @@
               <span>View Source Code</span>
             </a>
           </div>
+          </article>
         </div>
       </section>
 
@@ -876,12 +1029,12 @@
             class="font-headline-sm text-body-md sm:text-headline-sm text-primary font-medium truncate">
             Resume Preview
           </h3>
-          <div id="modal-cert-meta" class="hidden font-body-sm text-body-sm text-on-surface-variant truncate"></div>
+          <div id="modal-cert-meta" class="hidden font-body-sm text-body-sm text-on-surface-variant leading-snug"></div>
         </div>
 
         <!-- Toolbar Actions: Close (X) -->
         <div class="flex items-center gap-space-xs sm:gap-space-sm shrink-0">
-          <a id="modal-open-file" href="assets/resume/Carl_Abalos-Resume.pdf" target="_blank" rel="noopener noreferrer"
+          <a id="modal-open-file" href="assets/resume/CarlResume.pdf" target="_blank" rel="noopener noreferrer"
             class="hidden px-space-sm sm:px-space-md py-1.5 bg-surface text-primary font-label-sm sm:font-label-md text-label-sm sm:text-label-md uppercase tracking-wider border border-outline-variant/60 hover:border-primary transition-colors items-center gap-1 whitespace-nowrap">
             <span class="material-symbols-outlined text-[16px] leading-none">open_in_new</span>
             <span id="modal-open-label">Open Image</span>
@@ -916,7 +1069,7 @@
     </button>
   </div>
 
-  <script src="script.js?v=20261202-2"></script>
+  <script src="script.js?v=20261204-2"></script>
 </body>
 
 </html>
