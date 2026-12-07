@@ -920,19 +920,57 @@
             </h2>
           </div>
 
-          <!-- Coming Soon Message -->
-          <div id="labs-coming-soon" class="max-w-2xl flex flex-col gap-space-xs">
-            <h3 class="font-headline-sm text-headline-sm text-primary font-medium">
-              Labs coming soon
-            </h3>
-            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-              I’ll share my networking projects, troubleshooting exercises, and lab documentation here as I complete
-              them.
-            </p>
-          </div>
+          <!-- Labs Grid -->
+          <div id="labs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+            <!-- Lab 1: Small Office Network Design and Configuration -->
+            <article
+              class="bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/70 transition-colors p-space-md flex flex-col justify-between gap-space-md">
+              <div class="flex flex-col gap-space-md">
+                <a href="labs/small-office-network.html"
+                  aria-label="View Small Office Network Design and Configuration project documentation"
+                  class="media-original-color block w-full aspect-video bg-[#0a0a0a] border border-outline-variant/30 overflow-hidden group">
+                  <img src="assets/labs/small-office-topology.jpg"
+                    alt="Cisco Packet Tracer topology for Small Office Network Design and Configuration"
+                    class="media-original-color w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+                    loading="lazy" />
+                </a>
 
-          <!-- Expandable Labs Grid (hidden until real lab cards are added in script.js) -->
-          <div id="labs-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg"></div>
+                <div class="flex flex-col gap-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">
+                      Personal Networking Lab
+                    </span>
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-secondary border border-outline-variant/50 px-2 py-0.5">
+                      Cisco Packet Tracer
+                    </span>
+                  </div>
+
+                  <h3 class="font-headline-sm text-headline-sm text-primary font-medium">
+                    <a href="labs/small-office-network.html" class="hover:underline">
+                      Small Office Network Design and Configuration
+                    </a>
+                  </h3>
+
+                  <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    Simulated a small office wired and wireless network using a Cisco 2911 router, switch, wireless
+                    router, three PCs, a static-IP printer, and a wireless laptop, configured with router interface
+                    addressing, DHCP pools, and ICMP connectivity verification.
+                  </p>
+
+                  <p class="font-code-block text-[12px] text-outline pt-1">
+                    Category: Network Design and LAN Configuration
+                  </p>
+                </div>
+              </div>
+
+              <a href="labs/small-office-network.html"
+                class="w-full py-space-xs px-space-sm bg-surface-container border border-outline-variant/60 hover:border-primary hover:bg-primary hover:text-surface text-primary font-label-md text-label-md uppercase tracking-wider font-medium flex items-center justify-center gap-space-xs transition-colors">
+                <span>View Project</span>
+                <span class="material-symbols-outlined text-[16px] leading-none">arrow_forward</span>
+              </a>
+            </article>
+          </div>
         </div>
       </section>
 
