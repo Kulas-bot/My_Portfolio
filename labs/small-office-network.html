@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Small Office Network Design and Configuration — Carl Jerome Abalos</title>
+  <title>Small Office LAN Lab — Carl Jerome Abalos</title>
   <meta name="description"
-    content="Personal networking lab in Cisco Packet Tracer documenting small office network topology design, Cisco 2911 router interface and DHCP configuration, static printer addressing, and ICMP connectivity verification." />
+    content="Simulated small-office network built in Cisco Packet Tracer with wired and wireless segments, router DHCP pools, static printer addressing, and a verified wired PC-to-printer ping test." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 
   <!-- Fonts & Icons (matching portfolio Terminal Monolith design system) -->
@@ -137,11 +137,10 @@
 
   <main id="lab-top" class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)]">
     <!-- ========================================================= -->
-    <!-- PROJECT HEADER                                            -->
+    <!-- 1. SMALL OFFICE LAN LAB                                   -->
     <!-- ========================================================= -->
     <section class="w-full bg-surface-container-lowest border-b border-outline-variant/30 py-space-xl sm:py-space-2xl">
-      <div class="max-w-7xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-md">
-        <!-- Project Labels -->
+      <div class="max-w-5xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-md">
         <div class="flex flex-wrap items-center gap-2">
           <span
             class="font-label-sm text-label-sm uppercase tracking-wider text-surface bg-primary px-2.5 py-1 font-semibold">
@@ -151,89 +150,41 @@
             class="font-label-sm text-label-sm uppercase tracking-wider text-primary border border-outline-variant/60 px-2.5 py-1">
             Cisco Packet Tracer
           </span>
-          <span
-            class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant border border-outline-variant/40 px-2.5 py-1">
-            Network Design and LAN Configuration
-          </span>
         </div>
 
-        <!-- Title & Concise Summary -->
         <div class="flex flex-col gap-space-sm max-w-3xl">
           <h1
             class="font-headline-lg text-headline-lg-mobile md:text-[2.5rem] md:leading-[1.15] text-primary font-semibold tracking-tight">
-            Small Office Network Design and Configuration
+            Small Office LAN Lab
           </h1>
           <p class="font-body-lg text-body-md sm:text-body-lg text-on-surface-variant leading-relaxed">
-            Simulated a small office network in Cisco Packet Tracer with separate wired and wireless segments behind a
-            Cisco 2911 router. Configured router gateway interfaces, DHCP pools, and a static IP for a shared printer,
-            then verified wired LAN connectivity using ICMP ping.
+            I built a simulated small-office network in Cisco Packet Tracer with wired and wireless segments, configured
+            DHCP pools for both, and assigned the network printer a static IP address.
           </p>
         </div>
-
-        <!-- Quick Jump Navigation -->
-        <nav aria-label="On-page section navigation"
-          class="flex flex-wrap items-center gap-x-space-md gap-y-2 pt-space-md border-t border-outline-variant/20 font-label-sm text-label-sm uppercase tracking-wider">
-          <a href="#overview" class="text-on-surface-variant hover:text-primary transition-colors">01 Overview</a>
-          <a href="#topology" class="text-on-surface-variant hover:text-primary transition-colors">02 Topology</a>
-          <a href="#configuration" class="text-on-surface-variant hover:text-primary transition-colors">03 Configuration</a>
-          <a href="#verification" class="text-on-surface-variant hover:text-primary transition-colors">04 Testing</a>
-          <a href="#learnings" class="text-on-surface-variant hover:text-primary transition-colors">05 Skills &amp; Learnings</a>
-        </nav>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- 01 – PROJECT OVERVIEW                                     -->
+    <!-- 2. NETWORK TOPOLOGY                                       -->
     <!-- ========================================================= -->
-    <section id="overview" class="w-full bg-surface border-b border-outline-variant/30 py-space-xl">
-      <div class="max-w-7xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-md">
+    <section id="topology" class="w-full bg-surface border-b border-outline-variant/30 py-space-xl sm:py-space-2xl">
+      <div class="max-w-5xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-lg">
         <div class="border-b border-outline-variant/20 pb-space-sm">
-          <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">01</span>
-          <h2 class="font-headline-md text-headline-md text-primary uppercase font-semibold tracking-tight mt-1">
-            Project Overview
-          </h2>
-        </div>
-
-        <p class="font-body-md text-body-md text-on-surface max-w-3xl leading-relaxed">
-          This lab models a small office network connecting three wired desktop PCs
-          (<code class="font-code-block text-primary">PC1</code>–<code class="font-code-block text-primary">PC3</code>),
-          one shared network printer (<code class="font-code-block text-primary">Printer</code>), and one wireless laptop
-          (<code class="font-code-block text-primary">Laptop1</code>) through a Cisco 2911 router, a Layer 2 switch, and
-          a wireless router. The objective was to build a working wired and wireless topology, configure IPv4 gateways
-          and router-based DHCP pools via Cisco IOS CLI, assign a static address to the printer, and verify local
-          connectivity.
-        </p>
-
-        <p class="font-code-block text-[13px] text-secondary">
-          <span class="text-primary font-medium">Environment:</span> Cisco Packet Tracer &middot; Cisco 2911 Router
-          (IOS 15.1) &middot; Cisco Switch &middot; Wireless Router &middot; IPv4 &middot; DHCP &middot; ICMP
-        </p>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 02 – NETWORK TOPOLOGY                                     -->
-    <!-- ========================================================= -->
-    <section id="topology"
-      class="w-full bg-surface-container-lowest border-b border-outline-variant/30 py-space-xl sm:py-space-2xl">
-      <div class="max-w-7xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-lg">
-        <div class="border-b border-outline-variant/20 pb-space-sm">
-          <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">02</span>
-          <h2 class="font-headline-md text-headline-md text-primary uppercase font-semibold tracking-tight mt-1">
+          <h2 class="font-headline-md text-headline-md text-primary uppercase font-semibold tracking-tight">
             Network Topology
           </h2>
         </div>
 
-        <!-- Visual Centerpiece: Full-Width Topology Screenshot -->
-        <figure class="bg-surface border border-outline-variant/50 flex flex-col">
+        <figure class="bg-surface-container-lowest border border-outline-variant/50 flex flex-col">
           <button type="button" data-preview-image="../assets/labs/small-office-topology.jpg"
-            data-preview-title="Small Office Network — Cisco Packet Tracer Topology"
-            data-preview-description="Logical topology in smallOfficeNetworkLab.pkt showing the wired LAN (192.168.1.0/24) and wireless segment (192.168.2.0/24) connected through a Cisco 2911 router."
+            data-preview-title="Small Office LAN Lab — Network Topology"
+            data-preview-description="Packet Tracer topology with three wired PCs (PC1–PC3), a network printer (192.168.1.101), and a wireless laptop (Laptop1)."
             aria-label="Enlarge Packet Tracer network topology screenshot"
             class="media-original-color group relative w-full bg-[#0a0a0a] border-b border-outline-variant/30 flex items-center justify-center p-2 sm:p-4 overflow-hidden cursor-zoom-in focus:outline-none">
             <img src="../assets/labs/small-office-topology.jpg"
-              alt="Cisco Packet Tracer logical topology for Small Office Network Design and Configuration"
-              class="media-original-color w-full max-h-[580px] object-contain" />
+              alt="Cisco Packet Tracer topology showing wired PCs PC1 to PC3, a network printer, and a wireless laptop"
+              class="media-original-color w-full max-h-[560px] object-contain" />
             <span aria-hidden="true"
               class="absolute bottom-3 right-3 px-2.5 py-1 bg-surface/90 border border-outline-variant/60 group-hover:border-primary text-primary font-label-sm text-label-sm uppercase inline-flex items-center gap-1 transition-colors">
               <span class="material-symbols-outlined text-[15px] leading-none">zoom_in</span>
@@ -241,334 +192,188 @@
             </span>
           </button>
           <figcaption class="p-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-            Wired segment (<code class="font-code-block text-primary">192.168.1.0/24</code>):
-            <code class="font-code-block text-on-surface">PC1</code>–<code class="font-code-block text-on-surface">PC3</code>
-            and <code class="font-code-block text-on-surface">Printer</code> (<code class="font-code-block text-on-surface">192.168.1.101</code>)
-            connect via straight-through Ethernet cables through <code class="font-code-block text-on-surface">Switch</code>
-            to <code class="font-code-block text-on-surface">Router</code> (<code class="font-code-block text-on-surface">192.168.1.1</code>).
-            Wireless segment (<code class="font-code-block text-primary">192.168.2.0/24</code>):
-            <code class="font-code-block text-on-surface">Wireless Router</code> links to
-            <code class="font-code-block text-on-surface">Router</code> (<code class="font-code-block text-on-surface">192.168.2.1</code>)
-            via a crossover cable and connects wirelessly to <code class="font-code-block text-on-surface">Laptop1</code>.
+            Packet Tracer topology showing three wired PCs (<code class="font-code-block text-primary">PC1</code>–<code
+              class="font-code-block text-primary">PC3</code>) and a network printer
+            (<code class="font-code-block text-primary">192.168.1.101</code>) on the wired LAN
+            (<code class="font-code-block text-on-surface">192.168.1.0/24</code>), and a wireless laptop
+            (<code class="font-code-block text-primary">Laptop1</code>) on the wireless segment
+            (<code class="font-code-block text-on-surface">192.168.2.0/24</code>).
           </figcaption>
         </figure>
-
-        <!-- Compact Addressing Summary Table -->
-        <div class="overflow-x-auto border border-outline-variant/40 bg-surface">
-          <table class="w-full text-left border-collapse font-body-sm text-body-sm">
-            <thead>
-              <tr
-                class="border-b border-outline-variant/40 bg-surface-container font-label-sm text-label-sm uppercase tracking-wider text-primary">
-                <th class="px-3 py-2.5">Device / Interface</th>
-                <th class="px-3 py-2.5">IPv4 / Subnet</th>
-                <th class="px-3 py-2.5">Subnet Mask</th>
-                <th class="px-3 py-2.5">Addressing</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-outline-variant/20 text-on-surface-variant">
-              <tr>
-                <td class="px-3 py-2 font-code-block text-[12px] text-primary">Router (Gi0/0)</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">192.168.1.1</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
-                <td class="px-3 py-2">Static (CLI Verified)</td>
-              </tr>
-              <tr>
-                <td class="px-3 py-2 font-code-block text-[12px] text-primary">Router (Gi0/1)</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">192.168.2.1</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
-                <td class="px-3 py-2">Static (CLI Verified)</td>
-              </tr>
-              <tr>
-                <td class="px-3 py-2 font-code-block text-[12px] text-primary">Printer</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">192.168.1.101</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
-                <td class="px-3 py-2">Static (Ping Verified)</td>
-              </tr>
-              <tr>
-                <td class="px-3 py-2 font-code-block text-[12px] text-primary">PC1, PC2, PC3</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">192.168.1.0/24</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
-                <td class="px-3 py-2">DHCP (Pool: LAN)</td>
-              </tr>
-              <tr>
-                <td class="px-3 py-2 font-code-block text-[12px] text-primary">Laptop1</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">192.168.2.0/24</td>
-                <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
-                <td class="px-3 py-2">DHCP (Wireless)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- 03 – CONFIGURATION AND IMPLEMENTATION                     -->
+    <!-- 3. CONNECTIVITY TEST & COLLAPSED CONFIGURATION DETAILS    -->
     <!-- ========================================================= -->
-    <section id="configuration" class="w-full bg-surface border-b border-outline-variant/30 py-space-xl sm:py-space-2xl">
-      <div class="max-w-7xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-xl">
-        <div class="border-b border-outline-variant/20 pb-space-sm">
-          <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">03</span>
-          <h2 class="font-headline-md text-headline-md text-primary uppercase font-semibold tracking-tight mt-1">
-            Configuration and Implementation
-          </h2>
+    <section id="connectivity-test"
+      class="w-full bg-surface-container-lowest border-b border-outline-variant/30 py-space-xl sm:py-space-2xl">
+      <div class="max-w-5xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-xl">
+        <div class="flex flex-col gap-space-lg">
+          <div class="border-b border-outline-variant/20 pb-space-sm">
+            <h2 class="font-headline-md text-headline-md text-primary uppercase font-semibold tracking-tight">
+              Connectivity Test
+            </h2>
+          </div>
+
+          <figure class="bg-surface border border-outline-variant/50 flex flex-col">
+            <button type="button" data-preview-image="../assets/labs/small-office-pc1-ping-printer.jpg"
+              data-preview-title="Connectivity Test — PC1 Ping to Network Printer (192.168.1.101)"
+              data-preview-description="A wired PC successfully reached the network printer using ping. All four packets received replies."
+              aria-label="Enlarge PC-to-printer ping test screenshot"
+              class="media-original-color group relative w-full bg-[#0a0a0a] border-b border-outline-variant/30 flex items-center justify-center p-2 sm:p-4 overflow-hidden cursor-zoom-in focus:outline-none">
+              <img src="../assets/labs/small-office-pc1-ping-printer.jpg"
+                alt="PC1 Command Prompt showing four successful ping replies from the network printer at 192.168.1.101"
+                class="media-original-color w-full max-h-[560px] object-contain" loading="lazy" />
+              <span aria-hidden="true"
+                class="absolute bottom-3 right-3 px-2.5 py-1 bg-surface/90 border border-outline-variant/60 group-hover:border-primary text-primary font-label-sm text-label-sm uppercase inline-flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-[15px] leading-none">zoom_in</span>
+                <span>Enlarge</span>
+              </span>
+            </button>
+            <figcaption class="p-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              A wired PC successfully reached the network printer using ping. All four packets received replies.
+            </figcaption>
+          </figure>
         </div>
 
-        <!-- 3.1 Router Interface Configuration -->
-        <article class="flex flex-col gap-space-md">
-          <h3 class="font-headline-sm text-headline-sm text-primary font-medium">
-            Router Interface Configuration
-          </h3>
+        <!-- Collapsed Configuration Details -->
+        <details class="group bg-surface border border-outline-variant/40">
+          <summary
+            class="flex items-center justify-between gap-space-md px-space-md py-space-md cursor-pointer select-none list-none hover:bg-surface-container-low transition-colors [&::-webkit-details-marker]:hidden">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-headline-sm text-body-md text-primary font-medium">
+                Configuration details
+              </span>
+              <span class="font-body-sm text-[12.5px] text-outline">
+                IP address table and Cisco 2911 router configuration commands
+              </span>
+            </div>
+            <span aria-hidden="true"
+              class="material-symbols-outlined text-[20px] text-on-surface-variant group-open:rotate-180 transition-transform duration-150 shrink-0">
+              expand_more
+            </span>
+          </summary>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
-            <figure class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant/40 flex flex-col">
-              <button type="button" data-preview-image="../assets/labs/small-office-router-interfaces-config.png"
-                data-preview-title="Router CLI — Interface Configuration (show running-config)"
-                data-preview-description="Active IPv4 addressing on GigabitEthernet0/0 (192.168.1.1/24) and GigabitEthernet0/1 (192.168.2.1/24) verified via show running-config."
-                aria-label="Enlarge Router Interface CLI configuration screenshot"
-                class="media-original-color group relative w-full aspect-video bg-[#0a0a0a] border-b border-outline-variant/30 flex items-center justify-center p-1 overflow-hidden cursor-zoom-in focus:outline-none">
-                <img src="../assets/labs/small-office-router-interfaces-config.png"
-                  alt="Cisco 2911 Router CLI show running-config displaying GigabitEthernet0/0 and GigabitEthernet0/1 IPv4 addresses"
-                  class="media-original-color w-full h-full object-contain" loading="lazy" />
-                <span aria-hidden="true"
-                  class="absolute bottom-2 right-2 px-2 py-1 bg-surface/90 border border-outline-variant/60 group-hover:border-primary text-primary font-label-sm text-label-sm uppercase inline-flex items-center gap-1 transition-colors">
-                  <span class="material-symbols-outlined text-[14px] leading-none">zoom_in</span>
-                  <span>Enlarge</span>
-                </span>
-              </button>
-              <figcaption class="p-space-sm font-body-sm text-body-sm text-on-surface-variant">
-                Verified via <code class="font-code-block text-primary">show running-config</code>: both gateway
-                interfaces are active, while unused <code class="font-code-block text-on-surface">Gi0/2</code> and
-                <code class="font-code-block text-on-surface">Vlan1</code> remain <code class="font-code-block text-on-surface">shutdown</code>.
-              </figcaption>
-            </figure>
+          <div class="border-t border-outline-variant/30 p-space-md sm:p-space-lg flex flex-col gap-space-xl">
+            <!-- IP Address Table -->
+            <div class="flex flex-col gap-space-sm">
+              <h3 class="font-label-md text-label-md uppercase tracking-wider text-primary">
+                IP Address Table
+              </h3>
+              <div class="overflow-x-auto border border-outline-variant/40 bg-surface-container-lowest">
+                <table class="w-full text-left border-collapse font-body-sm text-body-sm">
+                  <thead>
+                    <tr
+                      class="border-b border-outline-variant/40 bg-surface-container font-label-sm text-label-sm uppercase tracking-wider text-primary">
+                      <th class="px-3 py-2.5">Device / Interface</th>
+                      <th class="px-3 py-2.5">IPv4 / Subnet</th>
+                      <th class="px-3 py-2.5">Subnet Mask</th>
+                      <th class="px-3 py-2.5">Assignment</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant/20 text-on-surface-variant">
+                    <tr>
+                      <td class="px-3 py-2 font-code-block text-[12px] text-primary">Router (Gi0/0)</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">192.168.1.1</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
+                      <td class="px-3 py-2">Static (Router CLI)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-code-block text-[12px] text-primary">Router (Gi0/1)</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">192.168.2.1</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
+                      <td class="px-3 py-2">Static (Router CLI)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-code-block text-[12px] text-primary">Printer</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">192.168.1.101</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
+                      <td class="px-3 py-2">Static</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-code-block text-[12px] text-primary">PC1, PC2, PC3</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">192.168.1.0/24</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
+                      <td class="px-3 py-2">DHCP Pool: LAN</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-code-block text-[12px] text-primary">Laptop1</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">192.168.2.0/24</td>
+                      <td class="px-3 py-2 font-code-block text-[12px]">255.255.255.0</td>
+                      <td class="px-3 py-2">DHCP Pool: WLAN</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
-            <div class="lg:col-span-5 flex flex-col gap-space-md">
-              <div class="bg-[#0a0a0a] border border-outline-variant/40 p-space-md overflow-x-auto">
-                <pre class="font-code-block text-[12.5px] leading-relaxed text-on-surface"><code>interface GigabitEthernet0/0
+            <!-- Router Configuration Commands & CLI Captures -->
+            <div class="flex flex-col gap-space-md">
+              <h3 class="font-label-md text-label-md uppercase tracking-wider text-primary">
+                Router Configuration Commands (Cisco 2911)
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+                <!-- Interfaces -->
+                <div class="flex flex-col gap-space-sm">
+                  <div class="bg-[#0a0a0a] border border-outline-variant/40 p-space-md overflow-x-auto">
+                    <div class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-2">
+                      Router Interfaces
+                    </div>
+                    <pre class="font-code-block text-[12px] leading-relaxed text-on-surface"><code>interface GigabitEthernet0/0
  ip address 192.168.1.1 255.255.255.0
  no shutdown
 !
 interface GigabitEthernet0/1
  ip address 192.168.2.1 255.255.255.0
  no shutdown</code></pre>
-              </div>
-              <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                Configured static default gateway addresses on the Cisco 2911 router for both
-                <code class="font-code-block text-on-surface">/24</code> segments and brought both interfaces online to
-                connect the switch and wireless router.
-              </p>
-            </div>
-          </div>
-        </article>
+                  </div>
+                  <button type="button" data-preview-image="../assets/labs/small-office-router-interfaces-config.png"
+                    data-preview-title="Router CLI — Interface Configuration (show running-config)"
+                    data-preview-description="Router show running-config output displaying GigabitEthernet0/0 (192.168.1.1/24) and GigabitEthernet0/1 (192.168.2.1/24)."
+                    aria-label="View Router Interface CLI screenshot"
+                    class="w-full px-space-sm py-2 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary text-on-surface-variant hover:text-primary font-label-sm text-label-sm uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-zoom-in">
+                    <span class="material-symbols-outlined text-[15px] leading-none">zoom_in</span>
+                    <span>View CLI Screenshot (Interfaces)</span>
+                  </button>
+                </div>
 
-        <!-- 3.2 DHCP Pool Configuration -->
-        <article class="border-t border-outline-variant/25 pt-space-xl flex flex-col gap-space-md">
-          <h3 class="font-headline-sm text-headline-sm text-primary font-medium">
-            DHCP Pool Configuration
-          </h3>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
-            <figure class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant/40 flex flex-col">
-              <button type="button" data-preview-image="../assets/labs/small-office-router-dhcp-config.png"
-                data-preview-title="Router CLI — DHCP Pool Configuration (show running-config)"
-                data-preview-description="Cisco 2911 Router running-config showing ip dhcp pool LAN (192.168.1.0/24) and ip dhcp pool WLAN (192.168.2.0/24)."
-                aria-label="Enlarge Router DHCP Pool CLI configuration screenshot"
-                class="media-original-color group relative w-full aspect-video bg-[#0a0a0a] border-b border-outline-variant/30 flex items-center justify-center p-1 overflow-hidden cursor-zoom-in focus:outline-none">
-                <img src="../assets/labs/small-office-router-dhcp-config.png"
-                  alt="Cisco 2911 Router CLI show running-config displaying LAN and WLAN DHCP pools"
-                  class="media-original-color w-full h-full object-contain" loading="lazy" />
-                <span aria-hidden="true"
-                  class="absolute bottom-2 right-2 px-2 py-1 bg-surface/90 border border-outline-variant/60 group-hover:border-primary text-primary font-label-sm text-label-sm uppercase inline-flex items-center gap-1 transition-colors">
-                  <span class="material-symbols-outlined text-[14px] leading-none">zoom_in</span>
-                  <span>Enlarge</span>
-                </span>
-              </button>
-              <figcaption class="p-space-sm font-body-sm text-body-sm text-on-surface-variant">
-                Verified via <code class="font-code-block text-primary">show running-config</code> on Cisco 2911
-                (<code class="font-code-block text-on-surface">CISCO2911/K9</code>, IOS 15.1).
-              </figcaption>
-            </figure>
-
-            <div class="lg:col-span-5 flex flex-col gap-space-md">
-              <div class="bg-[#0a0a0a] border border-outline-variant/40 p-space-md overflow-x-auto">
-                <pre class="font-code-block text-[12.5px] leading-relaxed text-on-surface"><code>ip dhcp pool LAN
+                <!-- DHCP Pools -->
+                <div class="flex flex-col gap-space-sm">
+                  <div class="bg-[#0a0a0a] border border-outline-variant/40 p-space-md overflow-x-auto">
+                    <div class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-2">
+                      DHCP Pools
+                    </div>
+                    <pre class="font-code-block text-[12px] leading-relaxed text-on-surface"><code>ip dhcp pool LAN
  network 192.168.1.0 255.255.255.0
  default-router 192.168.1.1
 !
 ip dhcp pool WLAN
  network 192.168.2.0 255.255.255.0
  default-router 192.168.2.1</code></pre>
+                  </div>
+                  <button type="button" data-preview-image="../assets/labs/small-office-router-dhcp-config.png"
+                    data-preview-title="Router CLI — DHCP Pool Configuration (show running-config)"
+                    data-preview-description="Router show running-config output displaying ip dhcp pool LAN and ip dhcp pool WLAN."
+                    aria-label="View Router DHCP Pool CLI screenshot"
+                    class="w-full px-space-sm py-2 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary text-on-surface-variant hover:text-primary font-label-sm text-label-sm uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-zoom-in">
+                    <span class="material-symbols-outlined text-[15px] leading-none">zoom_in</span>
+                    <span>View CLI Screenshot (DHCP Pools)</span>
+                  </button>
+                </div>
               </div>
-              <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                Created router-hosted DHCP pools for the wired (<code class="font-code-block text-on-surface">LAN</code>)
-                and wireless (<code class="font-code-block text-on-surface">WLAN</code>) subnets so client hosts receive
-                IPv4 addresses, subnet masks, and default gateway settings automatically. (Note:
-                <code class="font-code-block text-on-surface">ip dhcp excluded-address</code> was not configured in this
-                build.)
-              </p>
             </div>
           </div>
-        </article>
-
-        <!-- 3.3 Static Printer IP & 3.4 Basic Switch Operation -->
-        <div class="border-t border-outline-variant/25 pt-space-xl grid grid-cols-1 md:grid-cols-2 gap-space-lg">
-          <article class="bg-surface-container-lowest border border-outline-variant/40 p-space-md flex flex-col gap-2">
-            <h3 class="font-headline-sm text-body-md text-primary font-medium">
-              Static Printer IP Configuration
-            </h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              Assigned <code class="font-code-block text-primary">Printer</code> a fixed IPv4 address of
-              <code class="font-code-block text-primary">192.168.1.101</code> (subnet mask
-              <code class="font-code-block text-on-surface">255.255.255.0</code>, default gateway
-              <code class="font-code-block text-on-surface">192.168.1.1</code>) so wired workstations can reliably reach
-              the shared printer without its address changing through DHCP.
-            </p>
-          </article>
-
-          <article class="bg-surface-container-lowest border border-outline-variant/40 p-space-md flex flex-col gap-2">
-            <h3 class="font-headline-sm text-body-md text-primary font-medium">
-              Basic Switch Operation
-            </h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              The Cisco switch runs with default Layer 2 behavior (no custom switch CLI configuration required),
-              dynamically learning MAC addresses, forwarding Ethernet frames between wired devices on
-              <code class="font-code-block text-on-surface">192.168.1.0/24</code>, and handling ARP resolution across
-              connected ports.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 04 – TESTING AND VERIFICATION                             -->
-    <!-- ========================================================= -->
-    <section id="verification"
-      class="w-full bg-surface-container-lowest border-b border-outline-variant/30 py-space-xl sm:py-space-2xl">
-      <div class="max-w-7xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-lg">
-        <div class="border-b border-outline-variant/20 pb-space-sm">
-          <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">04</span>
-          <h2 class="font-headline-md text-headline-md text-primary uppercase font-semibold tracking-tight mt-1">
-            Testing and Verification
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
-          <figure class="lg:col-span-7 bg-surface border border-outline-variant/40 flex flex-col">
-            <button type="button" data-preview-image="../assets/labs/small-office-pc1-ping-printer.jpg"
-              data-preview-title="Connectivity Verification — PC1 Ping to Printer (192.168.1.101)"
-              data-preview-description="ICMP ping from PC1 Command Prompt to Printer (192.168.1.101): 4 packets sent, 4 received, 0% packet loss, round-trip time under 1ms."
-              aria-label="Enlarge PC1 ping to Printer verification screenshot"
-              class="media-original-color group relative w-full aspect-video bg-[#0a0a0a] border-b border-outline-variant/30 flex items-center justify-center p-1 overflow-hidden cursor-zoom-in focus:outline-none">
-              <img src="../assets/labs/small-office-pc1-ping-printer.jpg"
-                alt="PC1 Command Prompt showing successful ping to Printer at 192.168.1.101 with 0 percent packet loss"
-                class="media-original-color w-full h-full object-contain" loading="lazy" />
-              <span aria-hidden="true"
-                class="absolute bottom-2 right-2 px-2 py-1 bg-surface/90 border border-outline-variant/60 group-hover:border-primary text-primary font-label-sm text-label-sm uppercase inline-flex items-center gap-1 transition-colors">
-                <span class="material-symbols-outlined text-[14px] leading-none">zoom_in</span>
-                <span>Enlarge</span>
-              </span>
-            </button>
-            <figcaption class="p-space-sm font-body-sm text-body-sm text-on-surface-variant">
-              <code class="font-code-block text-primary">PC1</code> &rarr;
-              <code class="font-code-block text-primary">Printer (192.168.1.101)</code>:
-              <strong class="text-primary font-medium">4 packets received, 0% packet loss</strong>.
-            </figcaption>
-          </figure>
-
-          <div class="lg:col-span-5 flex flex-col gap-space-md">
-            <div class="bg-[#0a0a0a] border border-outline-variant/40 p-space-md overflow-x-auto">
-              <pre class="font-code-block text-[12px] leading-relaxed text-on-surface"><code>C:\&gt;ping 192.168.1.101
-
-Reply from 192.168.1.101: bytes=32 time&lt;1ms TTL=128
-Reply from 192.168.1.101: bytes=32 time&lt;1ms TTL=128
-Reply from 192.168.1.101: bytes=32 time&lt;1ms TTL=128
-Reply from 192.168.1.101: bytes=32 time&lt;1ms TTL=128
-
-Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)</code></pre>
-            </div>
-
-            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              The successful ICMP ping from <code class="font-code-block text-primary">PC1</code> to
-              <code class="font-code-block text-primary">192.168.1.101</code> confirms physical cabling, Layer 2 switch
-              forwarding and ARP resolution, valid IPv4 addressing on the wired LAN, and zero packet loss.
-            </p>
-
-            <p class="font-body-sm text-[12.5px] text-outline leading-relaxed border-l-2 border-outline-variant/60 pl-3">
-              <strong class="text-on-surface-variant font-medium">Not yet captured:</strong>
-              Individual <code class="font-code-block">ipconfig</code> lease outputs, default gateway pings
-              (<code class="font-code-block">192.168.1.1</code> / <code class="font-code-block">192.168.2.1</code>),
-              wireless router GUI settings, and cross-subnet ping results between
-              <code class="font-code-block">PC1</code> and <code class="font-code-block">Laptop1</code> were not
-              captured as screenshots.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 05 – TECHNICAL SKILLS AND KEY LEARNINGS                   -->
-    <!-- ========================================================= -->
-    <section id="learnings" class="w-full bg-surface border-b border-outline-variant/30 py-space-xl sm:py-space-2xl">
-      <div class="max-w-7xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-space-lg">
-        <div class="border-b border-outline-variant/20 pb-space-sm">
-          <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">05</span>
-          <h2 class="font-headline-md text-headline-md text-primary uppercase font-semibold tracking-tight mt-1">
-            Technical Skills and Key Learnings
-          </h2>
-        </div>
-
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-space-xl gap-y-3 font-body-md text-body-md text-on-surface-variant list-disc pl-5">
-          <li>
-            <strong class="text-primary font-medium">IPv4 Addressing &amp; Subnetting:</strong>
-            Applied <code class="font-code-block text-on-surface">/24</code> addressing across separate wired and
-            wireless office networks.
-          </li>
-          <li>
-            <strong class="text-primary font-medium">Router Configuration:</strong>
-            Configured Cisco 2911 gateway interfaces via CLI and verified active settings with
-            <code class="font-code-block text-on-surface">show running-config</code>.
-          </li>
-          <li>
-            <strong class="text-primary font-medium">DHCP:</strong>
-            Built router-hosted <code class="font-code-block text-on-surface">LAN</code> and
-            <code class="font-code-block text-on-surface">WLAN</code> pools to automate client IP and gateway
-            assignment.
-          </li>
-          <li>
-            <strong class="text-primary font-medium">Static IP Assignment:</strong>
-            Reserved a fixed IP (<code class="font-code-block text-on-surface">192.168.1.101</code>) for the shared
-            printer so wired hosts reach it consistently.
-          </li>
-          <li>
-            <strong class="text-primary font-medium">Ethernet Switching:</strong>
-            Used a Layer 2 switch to aggregate wired workstations, the printer, and the router uplink.
-          </li>
-          <li>
-            <strong class="text-primary font-medium">ARP &amp; MAC Address Learning:</strong>
-            Reinforced how switches learn hardware addresses and support ARP resolution within a local subnet.
-          </li>
-          <li>
-            <strong class="text-primary font-medium">ICMP Connectivity Testing:</strong>
-            Verified wired host-to-printer reachability and packet delivery (<code class="font-code-block text-on-surface">0% loss</code>)
-            using <code class="font-code-block text-on-surface">ping</code>.
-          </li>
-          <li>
-            <strong class="text-primary font-medium">Basic LAN/WLAN Architecture:</strong>
-            Connected a switched wired LAN and a wireless router segment through a central Layer 3 router.
-          </li>
-        </ul>
+        </details>
       </div>
     </section>
 
     <!-- ========================================================= -->
     <!-- BOTTOM RETURN NAVIGATION BAR                              -->
     <!-- ========================================================= -->
-    <section class="w-full bg-surface-container-lowest py-space-xl">
+    <section class="w-full bg-surface py-space-xl">
       <div
-        class="max-w-7xl mx-auto px-gutter-mobile sm:px-gutter flex flex-wrap items-center justify-between gap-space-md">
+        class="max-w-5xl mx-auto px-gutter-mobile sm:px-gutter flex flex-wrap items-center justify-between gap-space-md">
         <a href="../index.html#networking-labs"
           class="inline-flex items-center gap-space-xs px-space-lg py-space-sm bg-primary text-surface font-label-md text-label-md uppercase tracking-wider font-semibold border border-primary hover:bg-surface hover:text-primary transition-colors">
           <span class="material-symbols-outlined text-[18px] leading-none">arrow_back</span>
